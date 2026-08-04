@@ -47,7 +47,7 @@ def get_md5(file_path: str) -> str:
     return hash_md5.hexdigest()
 
 
-@retry(stop=stop_after_attempt(3), wait=wait_fixed(1))
+@retry(stop=stop_after_attempt(3), wait=wait_fixed(2))
 def upload(full_path):
     file_key = full_path[len_resource_path:]
     if not file_key:
